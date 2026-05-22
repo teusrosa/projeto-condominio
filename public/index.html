@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistema de Condomínio</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div>
+          <h1>Sistema de Condomínio</h1>
+        </div>
+        <div class="hero-card" id="summaryCard">
+          <span>Resumo do sistema</span>
+          <strong>Carregando...</strong>
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="panel">
+          <h2>Cadastrar unidade</h2>
+          <form id="unitForm" class="stack">
+            <input name="block" placeholder="Bloco" />
+            <input name="number" placeholder="Número da unidade" required />
+            <input name="notes" placeholder="Observações" />
+            <button type="submit">Salvar unidade</button>
+          </form>
+          <div id="unitList" class="list"></div>
+        </article>
+
+        <article class="panel">
+          <h2>Cadastrar condômino</h2>
+          <form id="residentForm" class="stack">
+            <input name="name" placeholder="Nome completo" required />
+            <input name="email" placeholder="E-mail" type="email" />
+            <input name="phone" placeholder="Telefone" />
+            <select name="unit_id" id="residentUnitSelect"></select>
+            <input name="vehicle_count" type="number" min="0" value="1" />
+            <p class="helper">Com 1 automóvel, o cadastro vira vaga predeterminada e não entra no sorteio.</p>
+            <select name="garage_mode" id="garageModeSelect">
+              <option value="draw">Participa do sorteio</option>
+              <option value="fixed">Garagem fixa</option>
+              <option value="predetermined">Garagem predeterminada</option>
+            </select>
+            <select name="garage_id" id="garageSelect"></select>
+            <button type="submit">Salvar condômino</button>
+          </form>
+          <div id="residentList" class="list"></div>
+        </article>
+
+        <article class="panel">
+          <h2>Cadastrar garagem</h2>
+          <form id="garageForm" class="stack">
+            <input name="code" placeholder="Código da vaga" required />
+            <input name="description" placeholder="Descrição" />
+            <label><input name="available_for_draw" type="checkbox" checked /> Sorteável</label>
+            <button type="submit">Salvar garagem</button>
+          </form>
+          <button id="drawGaragesButton" class="secondary">Realizar sorteio das garagens</button>
+          <div id="garageList" class="list"></div>
+          <div id="assignmentList" class="list"></div>
+        </article>
+
+        <article class="panel">
+          <h2>Utensílios da cozinha</h2>
+          <form id="itemForm" class="stack">
+            <input name="name" placeholder="Nome do utensílio" required />
+            <input name="quantity" type="number" min="0" value="0" />
+            <input name="location" placeholder="Local" />
+            <input name="notes" placeholder="Observações" />
+            <button type="submit">Salvar utensílio</button>
+          </form>
+          <div class="actions-row">
+            <a id="downloadKitchenDoc" href="/api/documents/kitchen-utensils" target="_blank" rel="noreferrer">Gerar relação</a>
+          </div>
+          <div id="itemList" class="list"></div>
+        </article>
+
+        <article class="panel wide">
+          <h2>Grupo de comunicação</h2>
+          <form id="messageForm" class="stack">
+            <input name="resident_name" placeholder="Nome do condômino" required />
+            <textarea name="message" rows="4" placeholder="Mensagem" required></textarea>
+            <button type="submit">Publicar mensagem</button>
+          </form>
+          <div id="messageList" class="list"></div>
+        </article>
+
+        <article class="panel wide">
+          <h2>Documentos</h2>
+          <form id="reservationForm" class="stack two-columns">
+            <input name="residentName" placeholder="Nome do morador" />
+            <input name="unitNumber" placeholder="Unidade" />
+            <input name="eventDate" type="date" />
+            <input name="eventTime" type="time" />
+            <input name="observations" placeholder="Observações" />
+            <button type="submit">Gerar reserva do salão</button>
+          </form>
+        </article>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
